@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SalesSphere</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f6f9;
+    padding: 30px;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+}
+
+header {
+    background: #2563eb;
+    color: white;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+}
+
+input, button {
+    padding: 10px;
+    margin: 5px;
+}
+
+input {
+    width: 200px;
+}
+
+button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+}
+
+.summary {
+    font-size: 20px;
+    font-weight: bold;
+    color: #16a34a;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<header>
+    <h1>SalesSphere Dashboard</h1>
+    <p>Sales Management System</p>
+</header>
+
+<div class="card">
+    <h2>Add Sale</h2>
+    <input type="text" id="product" placeholder="Product Name">
+    <input type="number" id="amount" placeholder="Sale Amount">
+    <button onclick="addSale()">Add Sale</button>
+</div>
+
+<div class="card">
+    <h2>Sales Records</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>Amount</th>
+            </tr>
+        </thead>
+        <tbody id="salesTable"></tbody>
+    </table>
+</div>
+
+<div class="card">
+    <p class="summary">Total Revenue: ₹<span id="totalRevenue">0</span></p>
+</div>
+
+</div>
+
+<script>
+let totalRevenue = 0;
+
+function addSale() {
+    const product = document.getElementById("product").value;
+    const amount = parseFloat(document.getElementById("amount").value);
+
+    if (!product || isNaN(amount)) {
+        alert("Please enter valid details.");
+        return;
+    }
+
+    const table = document.getElementById("salesTable");
+
+    const row = table.insertRow();
+
+    row.insertCell(0).innerText = product;
+    row.insertCell(1).innerText = "₹" + amount.toFixed(2);
+
+    totalRevenue += amount;
+    document.getElementById("totalRevenue").innerText =
+        totalRevenue.toFixed(2);
+
+    document.getElementById("product").value = "";
+    document.getElementById("amount").value = "";
+}
+</script>
+
+</body>
+</html>
